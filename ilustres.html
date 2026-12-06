@@ -244,7 +244,7 @@ function initials(name){
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 function faceHTML(d,cls,monoCls){
   var f=FIELDS[d.f];
-  if(d.img) return '<img class="'+cls+'" src="'+(d.img.slice(0,5)==='data:'?d.img:'assets/'+d.img)+'" alt="Retrato de '+esc(d.n)+'" loading="lazy"/>';
+  if(d.img) return '<img class="'+cls+'" src="'+(d.img.slice(0,5)==='data:'?d.img:'assets/'+d.img)+'" alt="Retrato de '+esc(d.n)+'" loading="eager"/>';
   return '<div class="'+monoCls+'" style="background:'+f.color+'" aria-hidden="true">'+initials(d.n)+'</div>';
 }
 
