@@ -252,7 +252,8 @@ function faceHTML(d,cls,monoCls){
 function pad(n){return (n<10?"0":"")+n;}
 function tick(){
   var now=new Date();
-  document.getElementById("clock").textContent=pad(now.getHours())+":"+pad(now.getMinutes())+":"+pad(now.getSeconds());
+  var h=now.getHours(),ampm=h>=12?"PM":"AM";h=h%12||12;
+  document.getElementById("clock").textContent=h+":"+pad(now.getMinutes())+":"+pad(now.getSeconds())+" "+ampm;
   var fecha=now.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   document.getElementById("date").textContent=fecha;
 }
